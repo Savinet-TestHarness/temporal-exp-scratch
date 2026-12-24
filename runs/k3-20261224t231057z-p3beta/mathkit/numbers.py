@@ -7,3 +7,8 @@ def mean(values):
     if not values:
         raise ValueError("mean of empty sequence")
     return sum(values) / len(values)
+
+
+def lerp(a, b, t):
+    """Linear interpolation between a and b at parameter t."""
+    return a + (b - a) * t
