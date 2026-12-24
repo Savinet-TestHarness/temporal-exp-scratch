@@ -21,3 +21,11 @@ def window(items, size):
     for i in range(len(items) - size + 1):
         result.append(tuple(items[i : i + size]))
     return result
+
+
+def flatten(lists):
+    """Concatenate a list of lists into one list, one level deep."""
+    result = []
+    for lst in lists:
+        result.extend(lst)
+    return result
