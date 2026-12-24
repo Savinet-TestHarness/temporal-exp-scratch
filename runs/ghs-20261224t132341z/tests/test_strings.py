@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.strings import normalize_space, slugify, truncate
+from mathkit.strings import normalize_space, slugify, truncate, unique_slug
 
 
 class NormalizeSpaceTests(unittest.TestCase):
@@ -32,6 +32,22 @@ class SlugifyTests(unittest.TestCase):
 
     def test_only_symbols(self):
         self.assertEqual(slugify("!!!###???"), "")
+
+
+class UniqueSlugTests(unittest.TestCase):
+    def test_not_in_existing(self):
+        self.assertEqual(unique_slug("hello-world", set()), "hello-world")
+
+    def test_in_existing_adds_2(self):
+        self.assertEqual(unique_slug("A b", {"a-b"}), "a-b-2")
+
+    def test_multiple_in_existing(self):
+        self.assertEqual(
+            unique_slug("test", {"test", "test-2", "test-3"}), "test-4"
+        )
+
+    def test_sparse_existing(self):
+        self.assertEqual(unique_slug("x", {"x", "x-3"}), "x-2")
 
 
 class TruncateTests(unittest.TestCase):
