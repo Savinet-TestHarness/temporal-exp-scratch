@@ -6,6 +6,13 @@ def bullet_list(items):
     return "\n".join(f"- {item}" for item in items)
 
 
+def title_case_table(titles):
+    """Render titles as a markdown table with title case."""
+    lines = ["| Title |", "|---|"]
+    lines.extend(f"| {title.title()} |" for title in titles)
+    return "\n".join(lines)
+
+
 def slug_table(titles):
     """Render titles as a markdown table with their unique slugs."""
     from mathkit.strings import unique_slug
