@@ -24,3 +24,18 @@ def chunk(items, size):
     for i in range(0, len(items), size):
         result.append(items[i:i + size])
     return result
+
+
+def flatten(lists):
+    """Concatenate a list of lists into one list, one level deep.
+
+    Args:
+        lists: List of lists to flatten
+
+    Returns:
+        Single list containing all items from the sublists
+    """
+    result = []
+    for sublist in lists:
+        result.extend(sublist)
+    return result
