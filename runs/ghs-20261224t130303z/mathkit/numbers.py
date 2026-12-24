@@ -14,3 +14,12 @@ def clamp(x, lo, hi):
     if lo > hi:
         raise ValueError("lo > hi")
     return max(lo, min(x, hi))
+
+
+def variance(values):
+    """Population variance of a non-empty sequence."""
+    values = list(values)
+    if not values:
+        raise ValueError("variance of empty sequence")
+    m = mean(values)
+    return sum((x - m) ** 2 for x in values) / len(values)

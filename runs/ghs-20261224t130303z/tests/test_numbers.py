@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean, clamp
+from mathkit.numbers import mean, clamp, variance
 
 
 class MeanTests(unittest.TestCase):
@@ -31,3 +31,12 @@ class ClampTests(unittest.TestCase):
     def test_invalid_range(self):
         with self.assertRaises(ValueError):
             clamp(5, 10, 0)
+
+
+class VarianceTests(unittest.TestCase):
+    def test_variance(self):
+        self.assertEqual(variance([1, 2, 3, 4]), 1.25)
+
+    def test_empty(self):
+        with self.assertRaises(ValueError):
+            variance([])
