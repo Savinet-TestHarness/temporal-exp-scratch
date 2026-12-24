@@ -23,3 +23,17 @@ def truncate(text, width):
     if len(text) <= width:
         return text
     return text[:width - 3] + "..."
+
+
+def unique_slug(text, existing):
+    """Return a unique slug, appending -2, -3, etc. if the base slug is already taken."""
+    slug = slugify(text)
+    if slug not in existing:
+        return slug
+
+    counter = 2
+    while True:
+        candidate = f"{slug}-{counter}"
+        if candidate not in existing:
+            return candidate
+        counter += 1
