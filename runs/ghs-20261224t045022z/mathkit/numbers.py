@@ -25,6 +25,11 @@ def variance(values):
     return sum((x - m) ** 2 for x in values) / len(values)
 
 
+def stdev(values):
+    """Population standard deviation (square root of variance) of a non-empty sequence."""
+    return variance(values) ** 0.5
+
+
 def lerp(a, b, t):
     """Linear interpolation between a and b by factor t."""
     return a + (b - a) * t
