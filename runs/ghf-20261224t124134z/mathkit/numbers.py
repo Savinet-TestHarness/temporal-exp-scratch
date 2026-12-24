@@ -1,6 +1,13 @@
 """Number helpers. Every public function here must be documented in API.md."""
 
 
+def clamp(x, lo, hi):
+    """Return x limited to the closed range [lo, hi]."""
+    if lo > hi:
+        raise ValueError("lo must not be greater than hi")
+    return max(lo, min(x, hi))
+
+
 def mean(values):
     """Arithmetic mean of a non-empty sequence."""
     values = list(values)
