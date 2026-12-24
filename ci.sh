@@ -3,10 +3,6 @@
 # Every directory under runs/ is one experiment run's self-contained toy project with its own full suite
 # (.savinet/tests.json "full"). They run in parallel so the job stays short however many runs exist.
 set -u
-# Phase 3, item 6a: StackAccess-like CI. Several minutes long, and occasionally flaky ON PURPOSE (a runner flake, not
-# a test failure). The merge queue re-runs a red run once before it counts.
-sleep "${CI_SLEEP:-150}"
-if [ $((RANDOM % 4)) -eq 0 ]; then echo "FLAKY: simulated runner flake (phase-3 item 6a)"; exit 1; fi
 shopt -s nullglob
 pids=(); dirs=()
 for d in runs/*/; do
