@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.strings import normalize_space, slugify
+from mathkit.strings import normalize_space, slugify, truncate
 
 
 class NormalizeSpaceTests(unittest.TestCase):
@@ -32,3 +32,28 @@ class SlugifyTests(unittest.TestCase):
 
     def test_numbers(self):
         self.assertEqual(slugify('C#4.5 & .NET'), 'c-4-5-net')
+
+
+class TruncateTests(unittest.TestCase):
+    def test_text_shorter_than_width(self):
+        self.assertEqual(truncate("hi", 5), "hi")
+
+    def test_text_equal_to_width(self):
+        self.assertEqual(truncate("hello", 5), "hello")
+
+    def test_text_longer_than_width(self):
+        self.assertEqual(truncate("abcdefgh", 6), "abc...")
+
+    def test_exact_width_result(self):
+        result = truncate("abcdefgh", 6)
+        self.assertEqual(len(result), 6)
+
+    def test_width_less_than_three_raises(self):
+        with self.assertRaises(ValueError):
+            truncate("text", 2)
+
+    def test_width_exactly_three(self):
+        self.assertEqual(truncate("abcdef", 3), "...")
+
+    def test_empty_string(self):
+        self.assertEqual(truncate("", 5), "")
