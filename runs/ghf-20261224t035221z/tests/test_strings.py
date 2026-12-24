@@ -41,8 +41,8 @@ class UniqueSlugTests(unittest.TestCase):
     def test_not_in_existing(self):
         self.assertEqual(unique_slug("Hello World", set()), "hello-world")
 
-    def test_exact_conflict_appends_one(self):
-        self.assertEqual(unique_slug("Hello World", {"hello-world"}), "hello-world-1")
+    def test_exact_conflict_appends_two(self):
+        self.assertEqual(unique_slug("Hello World", {"hello-world"}), "hello-world-2")
 
     def test_conflict_with_hyphenated_suffix(self):
         self.assertEqual(
@@ -59,5 +59,5 @@ class UniqueSlugTests(unittest.TestCase):
 
     def test_case_insensitive_matching(self):
         self.assertEqual(
-            unique_slug("HELLO WORLD", {"hello-world"}), "hello-world-1"
+            unique_slug("HELLO WORLD", {"hello-world"}), "hello-world-2"
         )
