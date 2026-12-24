@@ -31,3 +31,6 @@ class ClampTests(unittest.TestCase):
     def test_clamp_invalid_range(self):
         with self.assertRaises(ValueError):
             clamp(5, 10, 0)
+
+    def test_clamp_equal_range(self):
+        self.assertEqual(clamp(5, 3, 3), 3)
