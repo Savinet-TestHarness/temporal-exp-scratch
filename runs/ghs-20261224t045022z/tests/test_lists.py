@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.lists import chunk, dedupe
+from mathkit.lists import chunk, dedupe, flatten
 
 
 class ChunkTests(unittest.TestCase):
@@ -46,3 +46,23 @@ class DedupeTests(unittest.TestCase):
 
     def test_dedupe_maintains_order(self):
         self.assertEqual(dedupe([5, 2, 8, 2, 5, 1]), [5, 2, 8, 1])
+
+
+class FlattenTests(unittest.TestCase):
+    def test_flatten_basic(self):
+        self.assertEqual(flatten([[1, 2], [3], []]), [1, 2, 3])
+
+    def test_flatten_empty_list(self):
+        self.assertEqual(flatten([]), [])
+
+    def test_flatten_single_list(self):
+        self.assertEqual(flatten([[1, 2, 3]]), [1, 2, 3])
+
+    def test_flatten_multiple_lists(self):
+        self.assertEqual(flatten([[1, 2], [3, 4], [5, 6]]), [1, 2, 3, 4, 5, 6])
+
+    def test_flatten_all_empty_lists(self):
+        self.assertEqual(flatten([[], [], []]), [])
+
+    def test_flatten_mixed_types(self):
+        self.assertEqual(flatten([["a", "b"], ["c"], []]), ["a", "b", "c"])

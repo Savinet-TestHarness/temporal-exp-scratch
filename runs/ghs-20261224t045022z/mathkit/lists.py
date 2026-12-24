@@ -20,3 +20,11 @@ def dedupe(items):
             seen.add(item)
             result.append(item)
     return result
+
+
+def flatten(lists):
+    """Concatenate a list of lists into one list, one level deep."""
+    result = []
+    for lst in lists:
+        result.extend(lst)
+    return result
