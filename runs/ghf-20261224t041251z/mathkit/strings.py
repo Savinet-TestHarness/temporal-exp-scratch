@@ -14,3 +14,17 @@ def slugify(text):
     text = re.sub(r'[^a-z0-9]+', '-', text)
     text = text.strip('-')
     return text
+
+
+def unique_slug(text, existing):
+    """Return a unique slug, appending -1, -2, ... if needed."""
+    slug = slugify(text)
+    if slug not in existing:
+        return slug
+
+    counter = 1
+    while True:
+        candidate = f"{slug}-{counter}"
+        if candidate not in existing:
+            return candidate
+        counter += 1
