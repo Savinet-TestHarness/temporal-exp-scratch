@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.strings import normalize_space, slugify
+from mathkit.strings import normalize_space, slugify, unique_slug
 
 
 class NormalizeSpaceTests(unittest.TestCase):
@@ -38,3 +38,32 @@ class SlugifyTests(unittest.TestCase):
 
     def test_spaces_replaced_with_dashes(self):
         self.assertEqual(slugify('hello   world'), 'hello-world')
+
+
+class UniqueSlugTests(unittest.TestCase):
+    def test_unique_when_empty(self):
+        self.assertEqual(unique_slug('hello', set()), 'hello')
+
+    def test_unique_when_not_in_existing(self):
+        self.assertEqual(unique_slug('hello', {'other'}), 'hello')
+
+    def test_appends_2_when_exists(self):
+        self.assertEqual(unique_slug('A b', {'a-b'}), 'a-b-2')
+
+    def test_appends_3_when_2_exists(self):
+        self.assertEqual(unique_slug('A b', {'a-b', 'a-b-2'}), 'a-b-3')
+
+    def test_skips_to_first_available(self):
+        self.assertEqual(unique_slug('test', {'test', 'test-2', 'test-3'}), 'test-4')
+
+    def test_case_insensitive_comparison(self):
+        self.assertEqual(unique_slug('Hello World', {'hello-world'}), 'hello-world-2')
+
+    def test_with_symbols(self):
+        self.assertEqual(unique_slug('Hello, World!', {'hello-world', 'hello-world-2'}), 'hello-world-3')
+
+    def test_empty_string_base(self):
+        self.assertEqual(unique_slug('!!!', set()), '')
+
+    def test_empty_string_with_existing(self):
+        self.assertEqual(unique_slug('!!!', {''}), '-2')
