@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean, clamp
+from mathkit.numbers import mean, clamp, lerp
 
 
 class MeanTests(unittest.TestCase):
@@ -31,3 +31,17 @@ class ClampTests(unittest.TestCase):
     def test_clamp_invalid_range(self):
         with self.assertRaises(ValueError):
             clamp(7, 10, 5)
+
+
+class LerpTests(unittest.TestCase):
+    def test_lerp_basic(self):
+        self.assertEqual(lerp(0, 10, 0.25), 2.5)
+
+    def test_lerp_start(self):
+        self.assertEqual(lerp(0, 10, 0), 0)
+
+    def test_lerp_end(self):
+        self.assertEqual(lerp(0, 10, 1), 10)
+
+    def test_lerp_mid(self):
+        self.assertEqual(lerp(0, 10, 0.5), 5)
