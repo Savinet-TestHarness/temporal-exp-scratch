@@ -29,3 +29,16 @@ def chunk(items, size):
     for i in range(0, len(items_list), size):
         result.append(items_list[i : i + size])
     return result
+
+
+def window(items, size):
+    """Return all consecutive windows of length size as a list of tuples."""
+    if size < 1:
+        raise ValueError("size must be at least 1")
+    items_list = list(items)
+    if size > len(items_list):
+        return []
+    result = []
+    for i in range(len(items_list) - size + 1):
+        result.append(tuple(items_list[i : i + size]))
+    return result
