@@ -1,6 +1,19 @@
 """Small report helpers."""
 
+from mathkit.strings import unique_slug
+
 
 def bullet_list(items):
     """Render items as a markdown bullet list."""
     return "\n".join(f"- {item}" for item in items)
+
+
+def slug_table(titles):
+    """Render titles and their slugs as a markdown table."""
+    slugs_used = set()
+    rows = ["| Title | Slug |", "|---|---|"]
+    for title in titles:
+        slug = unique_slug(title, slugs_used)
+        slugs_used.add(slug)
+        rows.append(f"| {title} | {slug} |")
+    return "\n".join(rows)
