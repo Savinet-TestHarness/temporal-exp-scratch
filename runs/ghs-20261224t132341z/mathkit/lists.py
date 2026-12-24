@@ -39,3 +39,29 @@ def flatten(lists):
     for sublist in lists:
         result.extend(sublist)
     return result
+
+
+def window(items, size):
+    """Return all consecutive windows of length size as a list of tuples.
+
+    Args:
+        items: Sequence to get windows from
+        size: Length of each window
+
+    Returns:
+        List of tuples, each containing size items. Returns [] if size > len(items).
+
+    Raises:
+        ValueError: If size < 1
+    """
+    if size < 1:
+        raise ValueError("size must be at least 1")
+
+    items = list(items)
+    if size > len(items):
+        return []
+
+    result = []
+    for i in range(len(items) - size + 1):
+        result.append(tuple(items[i:i + size]))
+    return result
