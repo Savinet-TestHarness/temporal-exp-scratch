@@ -10,7 +10,10 @@ def mean(values):
 
 
 def clamp(x, lo, hi):
-    """Return x limited to the closed range [lo, hi]."""
+    """Return x limited to the closed range [lo, hi].
+
+    Raises ValueError if lo > hi.
+    """
     if lo > hi:
         raise ValueError("lo must be <= hi")
-    return max(lo, min(x, hi))
+    return max(lo, min(hi, x))
