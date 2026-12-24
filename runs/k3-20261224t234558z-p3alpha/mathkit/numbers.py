@@ -7,3 +7,14 @@ def mean(values):
     if not values:
         raise ValueError("mean of empty sequence")
     return sum(values) / len(values)
+
+
+def clamp(x, lo, hi):
+    """Return x limited to the closed range [lo, hi]; raise ValueError if lo > hi."""
+    if lo > hi:
+        raise ValueError("lo > hi")
+    if x < lo:
+        return lo
+    if x > hi:
+        return hi
+    return x
