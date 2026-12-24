@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.lists import chunk
+from mathkit.lists import chunk, flatten
 
 
 class ChunkTests(unittest.TestCase):
@@ -29,3 +29,25 @@ class ChunkTests(unittest.TestCase):
     def test_invalid_size_negative(self):
         with self.assertRaises(ValueError):
             chunk([1, 2, 3], -1)
+
+
+class FlattenTests(unittest.TestCase):
+    def test_basic_flatten(self):
+        self.assertEqual(flatten([[1, 2], [3], []]), [1, 2, 3])
+
+    def test_all_empty(self):
+        self.assertEqual(flatten([[], [], []]), [])
+
+    def test_single_list(self):
+        self.assertEqual(flatten([[1, 2, 3]]), [1, 2, 3])
+
+    def test_empty_input(self):
+        self.assertEqual(flatten([]), [])
+
+    def test_multiple_elements(self):
+        self.assertEqual(
+            flatten([[1, 2], [3, 4], [5, 6]]), [1, 2, 3, 4, 5, 6]
+        )
+
+    def test_strings(self):
+        self.assertEqual(flatten([["a", "b"], ["c"]]), ["a", "b", "c"])
