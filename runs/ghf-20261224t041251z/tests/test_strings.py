@@ -39,7 +39,7 @@ class UniqueSlugTests(unittest.TestCase):
         self.assertEqual(unique_slug("Hello World", set()), "hello-world")
 
     def test_in_existing(self):
-        self.assertEqual(unique_slug("test", {"test"}), "test-1")
+        self.assertEqual(unique_slug("test", {"test"}), "test-2")
 
     def test_multiple_collisions(self):
         existing = {"hello-world", "hello-world-1"}

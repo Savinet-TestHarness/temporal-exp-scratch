@@ -17,12 +17,12 @@ def slugify(text):
 
 
 def unique_slug(text, existing):
-    """Return a unique slug, appending -1, -2, ... if needed."""
+    """Return a unique slug, appending -2, -3, ... if needed."""
     slug = slugify(text)
     if slug not in existing:
         return slug
 
-    counter = 1
+    counter = 2
     while True:
         candidate = f"{slug}-{counter}"
         if candidate not in existing:
