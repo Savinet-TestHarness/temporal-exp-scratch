@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.strings import normalize_space, slugify
+from mathkit.strings import normalize_space, slugify, unique_slug
 
 
 class NormalizeSpaceTests(unittest.TestCase):
@@ -38,3 +38,24 @@ class SlugifyTests(unittest.TestCase):
 
     def test_mixed_alphanumeric(self):
         self.assertEqual(slugify("Test_Case-Name"), "test-case-name")
+
+
+class UniqueSlugTests(unittest.TestCase):
+    def test_not_in_existing(self):
+        self.assertEqual(unique_slug("Hello World", set()), "hello-world")
+
+    def test_already_exists_adds_suffix(self):
+        self.assertEqual(unique_slug("Hello World", {"hello-world"}), "hello-world-1")
+
+    def test_multiple_collisions(self):
+        existing = {"hello-world", "hello-world-1"}
+        self.assertEqual(unique_slug("Hello World", existing), "hello-world-2")
+
+    def test_empty_text(self):
+        self.assertEqual(unique_slug("", set()), "")
+
+    def test_empty_text_with_existing(self):
+        self.assertEqual(unique_slug("", {""}) , "-1")
+
+    def test_single_collision(self):
+        self.assertEqual(unique_slug("test", {"test"}), "test-1")
