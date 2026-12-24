@@ -12,6 +12,14 @@ def dedupe(items):
     return result
 
 
+def flatten(lists):
+    """Concatenate a list of lists into one list, one level deep."""
+    result = []
+    for item_list in lists:
+        result.extend(item_list)
+    return result
+
+
 def chunk(items, size):
     """Split a list into consecutive lists of length size (the last may be shorter)."""
     if size < 1:
