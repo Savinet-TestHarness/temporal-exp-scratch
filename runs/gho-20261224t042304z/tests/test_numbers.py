@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean
+from mathkit.numbers import mean, clamp
 
 
 class MeanTests(unittest.TestCase):
@@ -10,3 +10,24 @@ class MeanTests(unittest.TestCase):
     def test_empty(self):
         with self.assertRaises(ValueError):
             mean([])
+
+
+class ClampTests(unittest.TestCase):
+    def test_clamp_in_range(self):
+        self.assertEqual(clamp(5, 0, 10), 5)
+
+    def test_clamp_below_range(self):
+        self.assertEqual(clamp(-5, 0, 10), 0)
+
+    def test_clamp_above_range(self):
+        self.assertEqual(clamp(15, 0, 10), 10)
+
+    def test_clamp_at_lo(self):
+        self.assertEqual(clamp(0, 0, 10), 0)
+
+    def test_clamp_at_hi(self):
+        self.assertEqual(clamp(10, 0, 10), 10)
+
+    def test_clamp_invalid_range(self):
+        with self.assertRaises(ValueError):
+            clamp(5, 10, 0)
