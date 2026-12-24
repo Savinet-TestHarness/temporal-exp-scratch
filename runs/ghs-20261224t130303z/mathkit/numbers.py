@@ -9,6 +9,11 @@ def mean(values):
     return sum(values) / len(values)
 
 
+def lerp(a, b, t):
+    """Linear interpolation between a and b by factor t."""
+    return a + (b - a) * t
+
+
 def variance(values):
     """Population variance of a non-empty sequence."""
     values = list(values)
