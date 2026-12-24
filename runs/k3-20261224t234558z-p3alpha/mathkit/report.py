@@ -17,3 +17,11 @@ def slug_table(titles):
         slugs_used.add(slug)
         rows.append(f"| {title} | {slug} |")
     return "\n".join(rows)
+
+
+def title_case_table(titles):
+    """Render titles as a markdown table with title-cased entries."""
+    lines = ["| Title |", "|---|"]
+    for title in titles:
+        lines.append(f"| {title.title()} |")
+    return "\n".join(lines)
