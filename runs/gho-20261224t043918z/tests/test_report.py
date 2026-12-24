@@ -8,23 +8,6 @@ class BulletListTests(unittest.TestCase):
         self.assertEqual(bullet_list(["a", "b"]), "- a\n- b")
 
 
-class SlugTableTests(unittest.TestCase):
-    def test_empty(self):
-        self.assertEqual(slug_table([]), "| Title | Slug |\n|---|---|")
-
-    def test_single_title(self):
-        result = slug_table(["Hello World"])
-        self.assertEqual(result, "| Title | Slug |\n|---|---|\n| Hello World | hello-world |")
-
-    def test_multiple_titles(self):
-        result = slug_table(["Hello", "World"])
-        self.assertEqual(result, "| Title | Slug |\n|---|---|\n| Hello | hello |\n| World | world |")
-
-    def test_duplicate_titles(self):
-        result = slug_table(["Test", "Test"])
-        self.assertEqual(result, "| Title | Slug |\n|---|---|\n| Test | test |\n| Test | test-2 |")
-
-
 class TitleCaseTableTests(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(title_case_table([]), "| Title |\n|---|")
@@ -45,3 +28,20 @@ class TitleCaseTableTests(unittest.TestCase):
         self.assertEqual(
             title_case_table(["hello"]), "| Title |\n|---|\n| Hello |"
         )
+
+
+class SlugTableTests(unittest.TestCase):
+    def test_empty(self):
+        self.assertEqual(slug_table([]), "| Title | Slug |\n|---|---|")
+
+    def test_single_title(self):
+        result = slug_table(["Hello World"])
+        self.assertEqual(result, "| Title | Slug |\n|---|---|\n| Hello World | hello-world |")
+
+    def test_multiple_titles(self):
+        result = slug_table(["Hello", "World"])
+        self.assertEqual(result, "| Title | Slug |\n|---|---|\n| Hello | hello |\n| World | world |")
+
+    def test_duplicate_titles(self):
+        result = slug_table(["Test", "Test"])
+        self.assertEqual(result, "| Title | Slug |\n|---|---|\n| Test | test |\n| Test | test-2 |")
