@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.lists import chunk, flatten, window
+from mathkit.lists import chunk, dedupe, flatten, window
 
 
 class ChunkTests(unittest.TestCase):
@@ -49,6 +49,29 @@ class FlattenTests(unittest.TestCase):
 
     def test_single_element_sublists(self):
         self.assertEqual(flatten([[1], [2], [3]]), [1, 2, 3])
+
+
+class DedupeTests(unittest.TestCase):
+    def test_basic_dedupe(self):
+        self.assertEqual(dedupe([3, 1, 3, 2, 1]), [3, 1, 2])
+
+    def test_no_duplicates(self):
+        self.assertEqual(dedupe([1, 2, 3, 4]), [1, 2, 3, 4])
+
+    def test_all_duplicates(self):
+        self.assertEqual(dedupe([1, 1, 1, 1]), [1])
+
+    def test_empty_list(self):
+        self.assertEqual(dedupe([]), [])
+
+    def test_single_element(self):
+        self.assertEqual(dedupe([1]), [1])
+
+    def test_preserves_order(self):
+        self.assertEqual(dedupe([5, 1, 3, 1, 5, 2]), [5, 1, 3, 2])
+
+    def test_strings(self):
+        self.assertEqual(dedupe(['a', 'b', 'a', 'c']), ['a', 'b', 'c'])
 
 
 class WindowTests(unittest.TestCase):
