@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.strings import normalize_space, slugify, truncate
+from mathkit.strings import normalize_space, slugify, truncate, unique_slug
 
 
 class NormalizeSpaceTests(unittest.TestCase):
@@ -57,3 +57,27 @@ class TruncateTests(unittest.TestCase):
 
     def test_empty_string(self):
         self.assertEqual(truncate("", 5), "")
+
+
+class UniqueSlugTests(unittest.TestCase):
+    def test_not_in_existing(self):
+        self.assertEqual(unique_slug('A b', set()), 'a-b')
+
+    def test_in_existing_returns_with_suffix(self):
+        self.assertEqual(unique_slug('A b', {'a-b'}), 'a-b-2')
+
+    def test_multiple_collisions(self):
+        self.assertEqual(unique_slug('A b', {'a-b', 'a-b-2', 'a-b-3'}), 'a-b-4')
+
+    def test_empty_text(self):
+        self.assertEqual(unique_slug('', set()), '')
+
+    def test_empty_text_with_existing(self):
+        self.assertEqual(unique_slug('', {''}), '-2')
+
+    def test_case_insensitive_match(self):
+        self.assertEqual(unique_slug('Hello World', {'hello-world'}), 'hello-world-2')
+
+    def test_first_available_number(self):
+        result = unique_slug('test', {'test', 'test-2'})
+        self.assertEqual(result, 'test-3')
