@@ -23,6 +23,17 @@ def window(items, size):
     return result
 
 
+def dedupe(items):
+    """Return a new list without duplicates, keeping the first occurrence of each item."""
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
+
+
 def flatten(lists):
     """Concatenate a list of lists into one list, one level deep."""
     result = []
