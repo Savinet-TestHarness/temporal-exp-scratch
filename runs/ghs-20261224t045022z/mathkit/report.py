@@ -1,5 +1,7 @@
 """Small report helpers."""
 
+from mathkit import numbers
+
 
 def bullet_list(items):
     """Render items as a markdown bullet list."""
@@ -11,3 +13,12 @@ def title_case_table(titles):
     rows = ["| Title |", "|---|"]
     rows.extend(f"| {title.title()} |" for title in titles)
     return "\n".join(rows)
+
+
+def stats_line(values):
+    """Return a string with count, mean, and stdev formatted to 2 decimals."""
+    values_list = list(values)
+    n = len(values_list)
+    m = numbers.mean(values_list)
+    s = numbers.stdev(values_list)
+    return f"n={n} mean={m:.2f} stdev={s:.2f}"
