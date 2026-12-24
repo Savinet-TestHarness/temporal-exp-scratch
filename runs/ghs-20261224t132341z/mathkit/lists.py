@@ -26,6 +26,21 @@ def chunk(items, size):
     return result
 
 
+def flatten(lists):
+    """Concatenate a list of lists into one list, one level deep.
+
+    Args:
+        lists: List of lists to flatten
+
+    Returns:
+        Single list containing all items from the sublists
+    """
+    result = []
+    for sublist in lists:
+        result.extend(sublist)
+    return result
+
+
 def dedupe(items):
     """Return a new list without duplicates, keeping the first occurrence.
 
