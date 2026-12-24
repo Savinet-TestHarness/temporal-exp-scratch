@@ -45,17 +45,17 @@ class UniqueSlugTests(unittest.TestCase):
         self.assertEqual(unique_slug("Hello World", set()), "hello-world")
 
     def test_already_exists_adds_suffix(self):
-        self.assertEqual(unique_slug("Hello World", {"hello-world"}), "hello-world-1")
+        self.assertEqual(unique_slug("Hello World", {"hello-world"}), "hello-world-2")
 
     def test_multiple_collisions(self):
-        existing = {"hello-world", "hello-world-1"}
-        self.assertEqual(unique_slug("Hello World", existing), "hello-world-2")
+        existing = {"hello-world", "hello-world-2"}
+        self.assertEqual(unique_slug("Hello World", existing), "hello-world-3")
 
     def test_empty_text(self):
         self.assertEqual(unique_slug("", set()), "")
 
     def test_empty_text_with_existing(self):
-        self.assertEqual(unique_slug("", {""}) , "-1")
+        self.assertEqual(unique_slug("", {""}) , "-2")
 
     def test_single_collision(self):
-        self.assertEqual(unique_slug("test", {"test"}), "test-1")
+        self.assertEqual(unique_slug("test", {"test"}), "test-2")

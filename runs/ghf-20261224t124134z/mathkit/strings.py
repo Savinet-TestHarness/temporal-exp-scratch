@@ -20,7 +20,7 @@ def unique_slug(text, existing):
     base = slugify(text)
     if base not in existing:
         return base
-    counter = 1
+    counter = 2
     while True:
         candidate = f"{base}-{counter}"
         if candidate not in existing:
