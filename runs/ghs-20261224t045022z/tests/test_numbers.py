@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean, clamp, lerp
+from mathkit.numbers import mean, clamp, variance, lerp
 
 
 class MeanTests(unittest.TestCase):
@@ -31,6 +31,18 @@ class ClampTests(unittest.TestCase):
     def test_clamp_invalid_range(self):
         with self.assertRaises(ValueError):
             clamp(5, 10, 1)
+
+
+class VarianceTests(unittest.TestCase):
+    def test_variance(self):
+        self.assertEqual(variance([1, 2, 3, 4]), 1.25)
+
+    def test_variance_single(self):
+        self.assertEqual(variance([5]), 0)
+
+    def test_variance_empty(self):
+        with self.assertRaises(ValueError):
+            variance([])
 
 
 class LerpTests(unittest.TestCase):
