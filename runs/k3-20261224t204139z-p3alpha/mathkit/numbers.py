@@ -17,3 +17,13 @@ def clamp(x, lo, hi):
     if lo > hi:
         raise ValueError("lo must be <= hi")
     return max(lo, min(x, hi))
+
+
+def sign(x):
+    """Return the sign of a number: -1, 0, or 1."""
+    if x < 0:
+        return -1
+    elif x > 0:
+        return 1
+    else:
+        return 0
