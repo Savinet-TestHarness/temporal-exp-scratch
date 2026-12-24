@@ -1,4 +1,19 @@
 #!/bin/bash
-# Full suite entry point. The experiment owns this file.
-set -e
-echo "no suite yet"
+# Full suite entry point (the Actions job `full-suite` runs this). The experiment owns this file.
+# Every directory under runs/ is one experiment run's self-contained toy project with its own full suite
+# (.savinet/tests.json "full"). They run in parallel so the job stays short however many runs exist.
+set -u
+shopt -s nullglob
+pids=(); dirs=()
+for d in runs/*/; do
+  [ -f "$d/.savinet/tests.json" ] || continue
+  full=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["full"])' "$d/.savinet/tests.json")
+  ( cd "$d" && bash -c "$full" ) > "/tmp/ci-$(basename "$d").log" 2>&1 &
+  pids+=($!); dirs+=("$d")
+done
+fail=0
+for i in "${!pids[@]}"; do
+  if wait "${pids[$i]}"; then echo "ok      ${dirs[$i]}"; else echo "FAILED  ${dirs[$i]}"; cat "/tmp/ci-$(basename "${dirs[$i]}").log"; fail=1; fi
+done
+[ ${#pids[@]} -gt 0 ] || echo "no runs yet"
+exit $fail
