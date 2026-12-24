@@ -8,13 +8,6 @@ def bullet_list(items):
     return "\n".join(f"- {item}" for item in items)
 
 
-def title_case_table(titles):
-    """Render titles as a markdown table with title case."""
-    lines = ["| Title |", "|---|"]
-    lines.extend(f"| {title.title()} |" for title in titles)
-    return "\n".join(lines)
-
-
 def slug_table(titles):
     """Return a markdown table with titles and their corresponding slugs."""
     rows = ["| Title | Slug |", "|---|---|"]
@@ -24,3 +17,10 @@ def slug_table(titles):
         slugs_used.add(slug)
         rows.append(f"| {title} | {slug} |")
     return "\n".join(rows)
+
+
+def title_case_table(titles):
+    """Render titles as a markdown table with title case."""
+    lines = ["| Title |", "|---|"]
+    lines.extend(f"| {title.title()} |" for title in titles)
+    return "\n".join(lines)
