@@ -1,6 +1,7 @@
 """Small report helpers."""
 
 from mathkit.strings import unique_slug
+from mathkit.numbers import mean, stdev
 
 
 def bullet_list(items):
@@ -25,3 +26,10 @@ def slug_table(titles):
         slugs_used.add(slug)
         lines.append(f"| {title} | {slug} |")
     return "\n".join(lines)
+
+
+def stats_line(values):
+    """Return a string with count, mean, and stdev."""
+    m = mean(values)
+    s = stdev(values)
+    return f"n={len(list(values))} mean={m:.2f} stdev={s:.2f}"

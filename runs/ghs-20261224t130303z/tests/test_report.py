@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.report import bullet_list, slug_table, title_case_table
+from mathkit.report import bullet_list, slug_table, stats_line, title_case_table
 
 
 class BulletListTests(unittest.TestCase):
@@ -58,3 +58,17 @@ class SlugTableTests(unittest.TestCase):
             slug_table(["Hello World!", "HELLO WORLD?"]),
             "| Title | Slug |\n|---|---|\n| Hello World! | hello-world |\n| HELLO WORLD? | hello-world-2 |",
         )
+
+
+class StatsLineTests(unittest.TestCase):
+    def test_example(self):
+        self.assertEqual(
+            stats_line([2, 4, 4, 4, 5, 5, 7, 9]),
+            "n=8 mean=5.00 stdev=2.00",
+        )
+
+    def test_single_value(self):
+        self.assertEqual(stats_line([5]), "n=1 mean=5.00 stdev=0.00")
+
+    def test_two_values(self):
+        self.assertEqual(stats_line([1, 3]), "n=2 mean=2.00 stdev=1.00")
