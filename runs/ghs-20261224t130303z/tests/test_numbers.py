@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean, lerp
+from mathkit.numbers import mean, lerp, variance
 
 
 class MeanTests(unittest.TestCase):
@@ -24,3 +24,12 @@ class LerpTests(unittest.TestCase):
 
     def test_lerp_quarter(self):
         self.assertEqual(lerp(0, 10, 0.25), 2.5)
+
+
+class VarianceTests(unittest.TestCase):
+    def test_variance(self):
+        self.assertEqual(variance([1, 2, 3, 4]), 1.25)
+
+    def test_empty(self):
+        with self.assertRaises(ValueError):
+            variance([])
