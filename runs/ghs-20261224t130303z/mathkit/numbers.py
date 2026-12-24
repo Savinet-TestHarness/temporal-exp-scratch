@@ -11,6 +11,13 @@ def mean(values):
     return sum(values) / len(values)
 
 
+def clamp(x, lo, hi):
+    """Return x limited to the closed range [lo, hi]; raise ValueError if lo > hi."""
+    if lo > hi:
+        raise ValueError("lo > hi")
+    return max(lo, min(x, hi))
+
+
 def lerp(a, b, t):
     """Linear interpolation between a and b by factor t."""
     return a + (b - a) * t
