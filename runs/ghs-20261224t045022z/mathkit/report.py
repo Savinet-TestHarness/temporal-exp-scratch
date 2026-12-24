@@ -15,15 +15,6 @@ def title_case_table(titles):
     return "\n".join(rows)
 
 
-def stats_line(values):
-    """Return a string with count, mean, and stdev formatted to 2 decimals."""
-    values_list = list(values)
-    n = len(values_list)
-    m = numbers.mean(values_list)
-    s = numbers.stdev(values_list)
-    return f"n={n} mean={m:.2f} stdev={s:.2f}"
-
-
 def slug_table(titles):
     """Render titles and their unique slugs as a markdown table."""
     from mathkit.strings import unique_slug
@@ -37,3 +28,12 @@ def slug_table(titles):
         rows.append(f"| {title} | {slug} |")
 
     return "\n".join(rows)
+
+
+def stats_line(values):
+    """Return a string with count, mean, and stdev formatted to 2 decimals."""
+    values_list = list(values)
+    n = len(values_list)
+    m = numbers.mean(values_list)
+    s = numbers.stdev(values_list)
+    return f"n={n} mean={m:.2f} stdev={s:.2f}"
