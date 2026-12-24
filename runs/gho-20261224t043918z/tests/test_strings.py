@@ -42,15 +42,15 @@ class UniqueSlugTests(unittest.TestCase):
         self.assertEqual(unique_slug('Hello World', set()), 'hello-world')
 
     def test_in_existing(self):
-        self.assertEqual(unique_slug('Hello World', {'hello-world'}), 'hello-world-1')
+        self.assertEqual(unique_slug('Hello World', {'hello-world'}), 'hello-world-2')
 
     def test_multiple_collisions(self):
-        existing = {'hello-world', 'hello-world-1', 'hello-world-2'}
-        self.assertEqual(unique_slug('Hello World', existing), 'hello-world-3')
+        existing = {'hello-world', 'hello-world-2', 'hello-world-3'}
+        self.assertEqual(unique_slug('Hello World', existing), 'hello-world-4')
 
     def test_non_collision_in_set(self):
-        existing = {'hello-world', 'hello-world-1', 'hello-world-3'}
-        self.assertEqual(unique_slug('Hello World', existing), 'hello-world-2')
+        existing = {'hello-world', 'hello-world-2', 'hello-world-4'}
+        self.assertEqual(unique_slug('Hello World', existing), 'hello-world-3')
 
     def test_empty_existing(self):
         self.assertEqual(unique_slug('test', set()), 'test')
