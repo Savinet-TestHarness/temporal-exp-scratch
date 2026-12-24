@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.report import bullet_list, stats_line
+from mathkit.report import bullet_list, stats_line, title_case_table
 
 
 class BulletListTests(unittest.TestCase):
@@ -20,3 +20,21 @@ class StatsLineTests(unittest.TestCase):
 
     def test_identical_values(self):
         self.assertEqual(stats_line([7, 7, 7]), "n=3 mean=7.00 stdev=0.00")
+
+
+class TitleCaseTableTests(unittest.TestCase):
+    def test_empty(self):
+        self.assertEqual(title_case_table([]), "| Title |\n|---|")
+
+    def test_single(self):
+        self.assertEqual(title_case_table(["hello world"]), "| Title |\n|---|\n| Hello World |")
+
+    def test_multiple(self):
+        self.assertEqual(
+            title_case_table(["hello world", "foo bar"]),
+            "| Title |\n|---|\n| Hello World |\n| Foo Bar |"
+        )
+
+    def test_no_trailing_newline(self):
+        result = title_case_table(["test"])
+        self.assertFalse(result.endswith("\n"))

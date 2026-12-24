@@ -18,3 +18,11 @@ def stats_line(values):
     variance = sum((x - m) ** 2 for x in values) / n
     stdev = math.sqrt(variance)
     return f"n={n} mean={m:.2f} stdev={stdev:.2f}"
+
+
+def title_case_table(titles):
+    """Render titles as a markdown table with title case."""
+    lines = ["| Title |", "|---|"]
+    for title in titles:
+        lines.append(f"| {title.title()} |")
+    return "\n".join(lines)
