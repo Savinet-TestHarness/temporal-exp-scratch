@@ -14,3 +14,8 @@ def clamp(x, lo, hi):
     if lo > hi:
         raise ValueError("lo must be <= hi")
     return max(lo, min(x, hi))
+
+
+def lerp(a, b, t):
+    """Linear interpolation between a and b by factor t."""
+    return a + (b - a) * t
