@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.strings import normalize_space, slugify, truncate
+from mathkit.strings import normalize_space, slugify, truncate, unique_slug
 
 
 class NormalizeSpaceTests(unittest.TestCase):
@@ -47,3 +47,27 @@ class TruncateTests(unittest.TestCase):
     def test_width_too_small(self):
         with self.assertRaises(ValueError):
             truncate("hello", 2)
+
+
+class UniqueSlugTests(unittest.TestCase):
+    def test_basic_example(self):
+        self.assertEqual(unique_slug('A b', {'a-b'}), 'a-b-2')
+
+    def test_no_collision(self):
+        self.assertEqual(unique_slug('Hello World', set()), 'hello-world')
+
+    def test_available_slug(self):
+        self.assertEqual(unique_slug('Hello World', {'other-slug'}), 'hello-world')
+
+    def test_multiple_increments(self):
+        existing = {'my-slug', 'my-slug-2', 'my-slug-3'}
+        self.assertEqual(unique_slug('My Slug', existing), 'my-slug-4')
+
+    def test_empty_set(self):
+        self.assertEqual(unique_slug('test', set()), 'test')
+
+    def test_collision_at_base_slug(self):
+        self.assertEqual(unique_slug('test', {'test'}), 'test-2')
+
+    def test_special_characters(self):
+        self.assertEqual(unique_slug('C# & .NET', {'c-net'}), 'c-net-2')

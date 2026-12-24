@@ -16,6 +16,11 @@ def clamp(x, lo, hi):
     return max(lo, min(x, hi))
 
 
+def lerp(a, b, t):
+    """Linear interpolation between a and b by factor t."""
+    return a + (b - a) * t
+
+
 def variance(values):
     """Population variance of a non-empty sequence."""
     values = list(values)
