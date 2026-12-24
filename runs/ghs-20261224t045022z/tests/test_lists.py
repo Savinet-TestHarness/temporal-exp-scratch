@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.lists import chunk, dedupe, flatten
+from mathkit.lists import chunk, window, dedupe, flatten
 
 
 class ChunkTests(unittest.TestCase):
@@ -26,6 +26,31 @@ class ChunkTests(unittest.TestCase):
     def test_chunk_size_negative(self):
         with self.assertRaises(ValueError):
             chunk([1, 2, 3], -1)
+
+
+class WindowTests(unittest.TestCase):
+    def test_window_basic(self):
+        self.assertEqual(window([1, 2, 3, 4], 3), [(1, 2, 3), (2, 3, 4)])
+
+    def test_window_size_one(self):
+        self.assertEqual(window([1, 2, 3], 1), [(1,), (2,), (3,)])
+
+    def test_window_size_equals_length(self):
+        self.assertEqual(window([1, 2, 3], 3), [(1, 2, 3)])
+
+    def test_window_size_larger_than_list(self):
+        self.assertEqual(window([1, 2], 5), [])
+
+    def test_window_empty_list(self):
+        self.assertEqual(window([], 2), [])
+
+    def test_window_size_zero(self):
+        with self.assertRaises(ValueError):
+            window([1, 2, 3], 0)
+
+    def test_window_size_negative(self):
+        with self.assertRaises(ValueError):
+            window([1, 2, 3], -1)
 
 
 class DedupeTests(unittest.TestCase):
