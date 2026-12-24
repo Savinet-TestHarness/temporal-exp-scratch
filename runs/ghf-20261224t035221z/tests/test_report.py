@@ -8,6 +8,23 @@ class BulletListTests(unittest.TestCase):
         self.assertEqual(bullet_list(["a", "b"]), "- a\n- b")
 
 
+class TitleCaseTableTests(unittest.TestCase):
+    def test_single_title(self):
+        result = title_case_table(["hello world"])
+        expected = "| Title |\n|---|\n| Hello World |"
+        self.assertEqual(result, expected)
+
+    def test_multiple_titles(self):
+        result = title_case_table(["hello world", "foo bar", "test"])
+        expected = "| Title |\n|---|\n| Hello World |\n| Foo Bar |\n| Test |"
+        self.assertEqual(result, expected)
+
+    def test_empty_list(self):
+        result = title_case_table([])
+        expected = "| Title |\n|---|"
+        self.assertEqual(result, expected)
+
+
 class SlugTableTests(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(slug_table([]), "| Title | Slug |\n|---|---|")
@@ -29,20 +46,3 @@ class SlugTableTests(unittest.TestCase):
             slug_table(["Test", "Test", "Test"]),
             "| Title | Slug |\n|---|---|\n| Test | test |\n| Test | test-2 |\n| Test | test-3 |",
         )
-
-
-class TitleCaseTableTests(unittest.TestCase):
-    def test_single_title(self):
-        result = title_case_table(["hello world"])
-        expected = "| Title |\n|---|\n| Hello World |"
-        self.assertEqual(result, expected)
-
-    def test_multiple_titles(self):
-        result = title_case_table(["hello world", "foo bar", "test"])
-        expected = "| Title |\n|---|\n| Hello World |\n| Foo Bar |\n| Test |"
-        self.assertEqual(result, expected)
-
-    def test_empty_list(self):
-        result = title_case_table([])
-        expected = "| Title |\n|---|"
-        self.assertEqual(result, expected)
