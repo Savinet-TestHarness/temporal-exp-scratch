@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.strings import normalize_space, slugify
+from mathkit.strings import normalize_space, slugify, unique_slug
 
 
 class NormalizeSpaceTests(unittest.TestCase):
@@ -35,3 +35,22 @@ class SlugifyTests(unittest.TestCase):
 
     def test_only_separators(self):
         self.assertEqual(slugify('!!!'), '')
+
+
+class UniqueSlugTests(unittest.TestCase):
+    def test_not_in_existing(self):
+        self.assertEqual(unique_slug('Hello World', set()), 'hello-world')
+
+    def test_in_existing(self):
+        self.assertEqual(unique_slug('Hello World', {'hello-world'}), 'hello-world-1')
+
+    def test_multiple_collisions(self):
+        existing = {'hello-world', 'hello-world-1', 'hello-world-2'}
+        self.assertEqual(unique_slug('Hello World', existing), 'hello-world-3')
+
+    def test_non_collision_in_set(self):
+        existing = {'hello-world', 'hello-world-1', 'hello-world-3'}
+        self.assertEqual(unique_slug('Hello World', existing), 'hello-world-2')
+
+    def test_empty_existing(self):
+        self.assertEqual(unique_slug('test', set()), 'test')
