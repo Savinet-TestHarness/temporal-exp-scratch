@@ -24,3 +24,23 @@ def chunk(items, size):
     for i in range(0, len(items), size):
         result.append(items[i:i + size])
     return result
+
+
+def dedupe(items):
+    """Return a new list without duplicates, keeping the first occurrence.
+
+    Maintains the original order of items.
+
+    Args:
+        items: Sequence to deduplicate
+
+    Returns:
+        List with duplicates removed, keeping first occurrence of each item
+    """
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
