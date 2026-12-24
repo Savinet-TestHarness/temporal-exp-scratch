@@ -9,6 +9,15 @@ def mean(values):
     return sum(values) / len(values)
 
 
+def variance(values):
+    """Population variance of a non-empty sequence."""
+    values = list(values)
+    if not values:
+        raise ValueError("variance of empty sequence")
+    m = mean(values)
+    return sum((x - m) ** 2 for x in values) / len(values)
+
+
 def clamp(x, lo, hi):
     """Return x limited to the closed range [lo, hi]."""
     if lo > hi:
