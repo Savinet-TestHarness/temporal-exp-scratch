@@ -39,19 +39,19 @@ class UniqueSlugTests(unittest.TestCase):
         self.assertEqual(unique_slug("Hello World", set()), "hello-world")
 
     def test_first_collision(self):
-        self.assertEqual(unique_slug("Hello World", {"hello-world"}), "hello-world-1")
+        self.assertEqual(unique_slug("Hello World", {"hello-world"}), "hello-world-2")
 
     def test_multiple_collisions(self):
-        existing = {"hello-world", "hello-world-1", "hello-world-2"}
-        self.assertEqual(unique_slug("Hello World", existing), "hello-world-3")
+        existing = {"hello-world", "hello-world-2", "hello-world-3"}
+        self.assertEqual(unique_slug("Hello World", existing), "hello-world-4")
 
     def test_empty_slug(self):
         self.assertEqual(unique_slug("@#$%", set()), "")
 
     def test_empty_slug_with_existing(self):
-        self.assertEqual(unique_slug("@#$%", {""}), "-1")
+        self.assertEqual(unique_slug("@#$%", {""}), "-2")
 
     def test_collision_with_different_text(self):
         # Different text that slugifies to same value
         existing = {"hello-world"}
-        self.assertEqual(unique_slug("HELLO-WORLD!", existing), "hello-world-1")
+        self.assertEqual(unique_slug("HELLO-WORLD!", existing), "hello-world-2")
