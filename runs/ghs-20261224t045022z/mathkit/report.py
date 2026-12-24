@@ -22,3 +22,18 @@ def stats_line(values):
     m = numbers.mean(values_list)
     s = numbers.stdev(values_list)
     return f"n={n} mean={m:.2f} stdev={s:.2f}"
+
+
+def slug_table(titles):
+    """Render titles and their unique slugs as a markdown table."""
+    from mathkit.strings import unique_slug
+
+    rows = ["| Title | Slug |", "|---|---|"]
+    slugs_used = set()
+
+    for title in titles:
+        slug = unique_slug(title, slugs_used)
+        slugs_used.add(slug)
+        rows.append(f"| {title} | {slug} |")
+
+    return "\n".join(rows)
