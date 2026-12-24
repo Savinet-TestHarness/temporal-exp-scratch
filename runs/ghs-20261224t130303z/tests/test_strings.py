@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.strings import normalize_space, slugify
+from mathkit.strings import normalize_space, slugify, truncate
 
 
 class NormalizeSpaceTests(unittest.TestCase):
@@ -29,3 +29,21 @@ class SlugifyTests(unittest.TestCase):
 
     def test_only_special_chars(self):
         self.assertEqual(slugify('!@#$%'), '')
+
+
+class TruncateTests(unittest.TestCase):
+    def test_truncate_basic(self):
+        self.assertEqual(truncate("abcdefgh", 6), "abc...")
+
+    def test_no_truncation_needed(self):
+        self.assertEqual(truncate("hello", 10), "hello")
+
+    def test_exact_width(self):
+        self.assertEqual(truncate("hello", 5), "hello")
+
+    def test_minimum_width(self):
+        self.assertEqual(truncate("abcdef", 3), "...")
+
+    def test_width_too_small(self):
+        with self.assertRaises(ValueError):
+            truncate("hello", 2)

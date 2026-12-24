@@ -17,3 +17,12 @@ def slugify(text):
     text = text.lower()
     text = re.sub(r'[^a-z0-9]+', '-', text)
     return text.strip('-')
+
+
+def truncate(text, width):
+    """Return text unchanged if len(text) <= width; otherwise truncate with '...'."""
+    if width < 3:
+        raise ValueError("width must be at least 3")
+    if len(text) <= width:
+        return text
+    return text[:width - 3] + "..."
