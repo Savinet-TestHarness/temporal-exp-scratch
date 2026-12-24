@@ -15,6 +15,23 @@ def slugify(text):
     return text.strip('-')
 
 
+def unique_slug(text, existing):
+    """Generate a unique slug, appending -2, -3, etc. if needed.
+
+    If slugify(text) is not in existing, return it.
+    Otherwise append -2, -3, ... until finding one not in existing.
+    """
+    slug = slugify(text)
+    if slug not in existing:
+        return slug
+    counter = 2
+    while True:
+        candidate = f"{slug}-{counter}"
+        if candidate not in existing:
+            return candidate
+        counter += 1
+
+
 def truncate(text, width):
     """Truncate text to width characters, appending '...' if needed.
 
