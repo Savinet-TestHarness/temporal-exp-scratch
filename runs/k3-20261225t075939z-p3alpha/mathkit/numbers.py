@@ -12,3 +12,10 @@ def mean(values):
 def lerp(a, b, t):
     """Linear interpolation between a and b by factor t."""
     return a + (b - a) * t
+
+
+def clamp(x, lo, hi):
+    """Return x limited to the closed range [lo, hi]."""
+    if lo > hi:
+        raise ValueError(f"lo ({lo}) must not be greater than hi ({hi})")
+    return max(lo, min(x, hi))
