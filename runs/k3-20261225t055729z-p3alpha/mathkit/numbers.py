@@ -16,3 +16,7 @@ def variance(values):
         raise ValueError("variance of empty sequence")
     m = mean(values)
     return sum((x - m) ** 2 for x in values) / len(values)
+
+
+def cube(x):
+    return x * x * x
