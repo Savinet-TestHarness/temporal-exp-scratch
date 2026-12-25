@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean, variance, stdev, clamp, lerp
+from mathkit.numbers import mean, variance, stdev, clamp, lerp, cube
 
 
 class MeanTests(unittest.TestCase):
@@ -75,3 +75,20 @@ class LerpTests(unittest.TestCase):
 
     def test_lerp_mid(self):
         self.assertEqual(lerp(0, 10, 0.5), 5)
+
+
+class CubeTests(unittest.TestCase):
+    def test_cube_zero(self):
+        self.assertEqual(cube(0), 0)
+
+    def test_cube_one(self):
+        self.assertEqual(cube(1), 1)
+
+    def test_cube_two(self):
+        self.assertEqual(cube(2), 8)
+
+    def test_cube_negative(self):
+        self.assertEqual(cube(-3), -27)
+
+    def test_cube_decimal(self):
+        self.assertEqual(cube(0.5), 0.125)
