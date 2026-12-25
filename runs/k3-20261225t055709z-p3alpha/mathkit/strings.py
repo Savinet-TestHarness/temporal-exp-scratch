@@ -18,3 +18,7 @@ def slugify(text):
     text = re.sub(r'[^a-z0-9]+', '-', text)
     text = text.strip('-')
     return text
+
+
+def shout(text):
+    return text.upper() + '!!!'
