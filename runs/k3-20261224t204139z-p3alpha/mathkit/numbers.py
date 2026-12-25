@@ -19,6 +19,16 @@ def clamp(x, lo, hi):
     return max(lo, min(x, hi))
 
 
+def sign3(x):
+    """Return the sign of x: -1 if x < 0, 0 if x == 0, 1 if x > 0."""
+    if x < 0:
+        return -1
+    elif x > 0:
+        return 1
+    else:
+        return 0
+
+
 def triple(x):
     """Return 3 times x."""
     return 3 * x
