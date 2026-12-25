@@ -21,3 +21,7 @@ def chunk(items, size):
     for i in range(0, len(items), size):
         result.append(items[i:i + size])
     return result
+
+
+def first(items):
+    return items[0] if items else None
