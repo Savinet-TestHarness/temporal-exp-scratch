@@ -8,3 +8,4 @@
 - `quad_065803(x)`: return 4 * x.
 - `sign3(x)`: return the sign of x: -1 if x < 0, 0 if x == 0, 1 if x > 0.
 - `triple(x)`: return 3 times x.
+- `cube(x)`: return x * x * x.
