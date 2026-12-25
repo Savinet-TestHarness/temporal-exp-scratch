@@ -35,3 +35,8 @@ def clamp(x, lo, hi):
 def lerp(a, b, t):
     """Linear interpolation between a and b at parameter t."""
     return a + (b - a) * t
+
+
+def cube(x):
+    """Cube of a number."""
+    return x * x * x
