@@ -42,3 +42,8 @@ def triple(x):
 def quad_065803(x):
     """Return 4 * x."""
     return 4 * x
+
+
+def cube(x):
+    """Return x * x * x."""
+    return x * x * x

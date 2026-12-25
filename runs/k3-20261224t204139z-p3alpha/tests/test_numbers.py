@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean, clamp, quad, quad_065803, sign3, triple
+from mathkit.numbers import mean, clamp, quad, quad_065803, sign3, triple, cube
 
 
 class MeanTests(unittest.TestCase):
@@ -77,3 +77,17 @@ class Quad065803Tests(unittest.TestCase):
 
     def test_quad_065803_negative(self):
         self.assertEqual(quad_065803(-3), -12)
+
+
+class CubeTests(unittest.TestCase):
+    def test_cube_positive(self):
+        self.assertEqual(cube(2), 8)
+        self.assertEqual(cube(3), 27)
+        self.assertEqual(cube(5), 125)
+
+    def test_cube_zero(self):
+        self.assertEqual(cube(0), 0)
+
+    def test_cube_negative(self):
+        self.assertEqual(cube(-2), -8)
+        self.assertEqual(cube(-3), -27)
