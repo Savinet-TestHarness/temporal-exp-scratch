@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean, clamp
+from mathkit.numbers import mean, triple, clamp
 
 
 class MeanTests(unittest.TestCase):
@@ -10,6 +10,14 @@ class MeanTests(unittest.TestCase):
     def test_empty(self):
         with self.assertRaises(ValueError):
             mean([])
+
+
+class TripleTests(unittest.TestCase):
+    def test_triple(self):
+        self.assertEqual(triple(0), 0)
+        self.assertEqual(triple(1), 3)
+        self.assertEqual(triple(5), 15)
+        self.assertEqual(triple(-2), -6)
 
 
 class ClampTests(unittest.TestCase):
