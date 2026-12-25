@@ -27,3 +27,8 @@ def sign3(x):
         return 1
     else:
         return 0
+
+
+def triple(x):
+    """Return 3 times x."""
+    return 3 * x
