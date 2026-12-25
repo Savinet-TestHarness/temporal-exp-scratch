@@ -9,6 +9,11 @@ def mean(values):
     return sum(values) / len(values)
 
 
+def triple(x):
+    """Return 3 * x."""
+    return 3 * x
+
+
 def clamp(x, lo, hi):
     """Return x limited to the closed range [lo, hi].
 
