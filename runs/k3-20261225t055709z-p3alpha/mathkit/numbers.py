@@ -17,3 +17,7 @@ def clamp(x, lo, hi):
     if lo > hi:
         raise ValueError(f"lo ({lo}) must be <= hi ({hi})")
     return max(lo, min(x, hi))
+
+
+def double(x):
+    return 2 * x
