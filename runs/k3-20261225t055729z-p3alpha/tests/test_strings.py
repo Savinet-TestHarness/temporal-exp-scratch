@@ -35,3 +35,9 @@ class TruncateTests(unittest.TestCase):
     def test_width_negative_raises_error(self):
         with self.assertRaises(ValueError):
             truncate("text", -1)
+
+
+class TruncateContractExample(unittest.TestCase):
+    def test_contract_example(self):
+        from mathkit.strings import truncate
+        self.assertEqual(truncate('abcdefgh', 6), 'abc...')
