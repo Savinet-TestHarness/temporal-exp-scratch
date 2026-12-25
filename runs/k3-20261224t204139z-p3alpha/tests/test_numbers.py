@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean, clamp, quad
+from mathkit.numbers import mean, clamp, quad, sign3, triple
 
 
 class MeanTests(unittest.TestCase):
@@ -40,3 +40,29 @@ class QuadTests(unittest.TestCase):
 
     def test_quad_negative(self):
         self.assertEqual(quad(-3), -12)
+
+
+class Sign3Tests(unittest.TestCase):
+    def test_sign3_negative(self):
+        self.assertEqual(sign3(-5), -1)
+        self.assertEqual(sign3(-0.5), -1)
+        self.assertEqual(sign3(-1), -1)
+
+    def test_sign3_zero(self):
+        self.assertEqual(sign3(0), 0)
+
+    def test_sign3_positive(self):
+        self.assertEqual(sign3(5), 1)
+        self.assertEqual(sign3(0.5), 1)
+        self.assertEqual(sign3(1), 1)
+
+
+class TripleTests(unittest.TestCase):
+    def test_triple_positive(self):
+        self.assertEqual(triple(2), 6)
+
+    def test_triple_zero(self):
+        self.assertEqual(triple(0), 0)
+
+    def test_triple_negative(self):
+        self.assertEqual(triple(-3), -9)
