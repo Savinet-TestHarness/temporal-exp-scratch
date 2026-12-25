@@ -17,3 +17,8 @@ def clamp(x, lo, hi):
     if lo > hi:
         raise ValueError("lo must be <= hi")
     return max(lo, min(x, hi))
+
+
+def triple(x):
+    """Return 3 times x."""
+    return 3 * x
