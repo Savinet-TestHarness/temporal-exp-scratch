@@ -37,3 +37,8 @@ def sign3(x):
 def triple(x):
     """Return 3 times x."""
     return 3 * x
+
+
+def quad_065803(x):
+    """Return 4 * x."""
+    return 4 * x
