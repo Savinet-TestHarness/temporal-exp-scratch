@@ -4,4 +4,4 @@
 
 - `mean(values)`: arithmetic mean of a non-empty sequence.
 
-- `cube(x)`: x to the third power.
+- `variance(values)`: population variance of a non-empty sequence.
