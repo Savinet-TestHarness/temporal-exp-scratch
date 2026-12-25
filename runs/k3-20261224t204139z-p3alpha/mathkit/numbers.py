@@ -17,3 +17,8 @@ def clamp(x, lo, hi):
     if lo > hi:
         raise ValueError("lo must be <= hi")
     return max(lo, min(x, hi))
+
+
+def quad(x):
+    """Return 4 * x."""
+    return 4 * x
