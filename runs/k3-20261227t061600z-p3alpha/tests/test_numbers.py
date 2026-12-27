@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean, variance
+from mathkit.numbers import mean, round_area, variance
 
 
 class MeanTests(unittest.TestCase):
@@ -10,6 +10,17 @@ class MeanTests(unittest.TestCase):
     def test_empty(self):
         with self.assertRaises(ValueError):
             mean([])
+
+
+class RoundAreaTests(unittest.TestCase):
+    def test_round_down(self):
+        self.assertEqual(round_area(12.24), 12.2)
+
+    def test_round_half_away_from_zero(self):
+        self.assertEqual(round_area(12.25), 12.3)
+
+    def test_round_up(self):
+        self.assertEqual(round_area(12.26), 12.3)
 
 
 class VarianceTests(unittest.TestCase):
