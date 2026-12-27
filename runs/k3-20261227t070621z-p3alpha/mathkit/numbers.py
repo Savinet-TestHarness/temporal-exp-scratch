@@ -16,3 +16,12 @@ def round_area(x):
     d = Decimal(str(x))
     rounded = d.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
     return float(rounded)
+
+
+def variance(values):
+    """Population variance (mean of squared deviations from mean) of a non-empty sequence."""
+    values = list(values)
+    if not values:
+        raise ValueError("variance of empty sequence")
+    m = mean(values)
+    return sum((x - m) ** 2 for x in values) / len(values)
