@@ -1,6 +1,6 @@
 import unittest
 
-from mathkit.numbers import mean, variance, round_area
+from mathkit.numbers import mean, variance, stdev, round_area
 
 
 class MeanTests(unittest.TestCase):
@@ -22,6 +22,21 @@ class VarianceTests(unittest.TestCase):
     def test_variance_empty(self):
         with self.assertRaises(ValueError):
             variance([])
+
+
+class StdevTests(unittest.TestCase):
+    def test_stdev_example(self):
+        self.assertEqual(stdev([2, 4, 4, 4, 5, 5, 7, 9]), 2.0)
+
+    def test_stdev(self):
+        self.assertEqual(stdev([1, 2, 3, 4]), 1.118033988749895)
+
+    def test_stdev_single(self):
+        self.assertEqual(stdev([5]), 0)
+
+    def test_stdev_empty(self):
+        with self.assertRaises(ValueError):
+            stdev([])
 
 
 class RoundAreaTests(unittest.TestCase):
