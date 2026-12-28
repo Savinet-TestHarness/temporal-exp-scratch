@@ -3,7 +3,9 @@
 ## mathkit.numbers
 
 - `mean(values)`: arithmetic mean of a non-empty sequence.
+- `variance(values)`: population variance (mean of squared deviations from mean) of a non-empty sequence.
 
 ## mathkit.units
 
 - `to_hectares(m2)`: convert square metres to hectares.
+- `to_acres(m2)`: convert square metres to acres.
