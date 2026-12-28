@@ -1,5 +1,6 @@
 """Number helpers. Every public function here must be documented in API.md."""
 
+import math
 from decimal import Decimal, ROUND_HALF_UP
 
 
@@ -24,3 +25,8 @@ def variance(values):
         raise ValueError("variance of empty sequence")
     m = mean(values)
     return sum((x - m) ** 2 for x in values) / len(values)
+
+
+def stdev(values):
+    """Population standard deviation (square root of variance) of a non-empty sequence."""
+    return math.sqrt(variance(values))
