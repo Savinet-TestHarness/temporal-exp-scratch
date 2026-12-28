@@ -3,3 +3,4 @@
 ## mathkit.numbers
 
 - `mean(values)`: arithmetic mean of a non-empty sequence.
+- `round_area(x)`: round an area in square metres to one decimal place using round-half-away-from-zero rounding.
