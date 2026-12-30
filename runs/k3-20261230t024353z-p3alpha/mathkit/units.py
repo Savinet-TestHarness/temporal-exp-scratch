@@ -1,4 +1,4 @@
-"""Unit conversion helpers. Every public function here must be documented in API.md."""
+"""Unit conversions (toy)."""
 
 
 def to_hectares(m2):
@@ -7,5 +7,5 @@ def to_hectares(m2):
 
 
 def to_acres(m2):
-    """Convert square metres to acres."""
+    """Square metres to acres."""
     return m2 / 4046.8564224
