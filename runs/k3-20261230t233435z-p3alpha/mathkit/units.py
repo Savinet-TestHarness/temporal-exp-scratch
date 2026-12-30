@@ -1,4 +1,9 @@
-"""Area unit conversions."""
+"""Unit conversions (toy)."""
+
+
+def to_acres(m2):
+    """Square metres to acres."""
+    return m2 / 4046.8564224
 
 
 SQFT_PER_M2 = 10.7639104  # square feet per square metre
