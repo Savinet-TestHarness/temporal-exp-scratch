@@ -7,3 +7,10 @@ def mean(values):
     if not values:
         raise ValueError("mean of empty sequence")
     return sum(values) / len(values)
+
+
+def median(values):
+    """Median of a non-empty sequence."""
+    s = sorted(values)
+    k = len(s) // 2
+    return s[k] if len(s) % 2 else (s[k - 1] + s[k]) / 2
