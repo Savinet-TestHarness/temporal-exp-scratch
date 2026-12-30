@@ -1,6 +1,11 @@
 """Unit conversions (toy)."""
 
 
+def to_hectares(m2):
+    """Convert square metres to hectares."""
+    return m2 / 10000
+
+
 def to_acres(m2):
     """Square metres to acres."""
     return m2 / 4046.8564224
