@@ -1,5 +1,7 @@
 """Number helpers. Every public function here must be documented in API.md."""
 
+from decimal import Decimal, ROUND_HALF_UP
+
 
 def mean(values):
     """Arithmetic mean of a non-empty sequence."""
@@ -7,3 +9,9 @@ def mean(values):
     if not values:
         raise ValueError("mean of empty sequence")
     return sum(values) / len(values)
+
+
+def round_area(x):
+    """Round an area in square metres to one decimal place."""
+    d = Decimal(str(x))
+    return float(d.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
