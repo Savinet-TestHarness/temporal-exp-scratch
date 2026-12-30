@@ -14,3 +14,12 @@ def mean(values):
 def round_area(x):
     """Round an area in square metres to one decimal place."""
     return float(Decimal(str(x)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
+def variance(values):
+    """Population variance of a non-empty sequence."""
+    values = list(values)
+    if not values:
+        raise ValueError("variance of empty sequence")
+    m = mean(values)
+    return sum((x - m) ** 2 for x in values) / len(values)
