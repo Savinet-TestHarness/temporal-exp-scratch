@@ -3,3 +3,7 @@
 ## mathkit.numbers
 
 - `mean(values)`: arithmetic mean of a non-empty sequence.
+
+## mathkit.units
+
+- `to_sqft(m2)`: convert square metres to square feet.
