@@ -12,3 +12,7 @@ class ToSqftTests(unittest.TestCase):
 
     def test_one(self):
         self.assertAlmostEqual(to_sqft(1), 10.7639104, places=7)
+
+    def test_negative_area_rejected(self):
+        with self.assertRaises(ValueError):
+            to_sqft(-1)
