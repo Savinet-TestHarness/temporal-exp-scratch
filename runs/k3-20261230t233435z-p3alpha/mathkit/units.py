@@ -12,8 +12,9 @@ def to_sqyd(m2: float) -> float:
 SQFT_PER_M2 = 10.7639104  # square feet per square metre
 
 
-def to_sqft(m2):
+def to_sqft(m2, digits=None):
     """Square metres to square feet."""
     if m2 < 0:
         raise ValueError("area must not be negative")
-    return m2 * 10.7639104
+    v = m2 * 10.7639104
+    return v if digits is None else round(v, digits)
